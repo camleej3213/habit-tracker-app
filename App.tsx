@@ -8,9 +8,8 @@ import {
   Modal,
   TextInput,
   StatusBar,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Plus, Check, Flame, Trash2 } from 'lucide-react-native';
 import { Habit } from './src/types';
 import { loadHabits, saveHabits } from './src/utils/storage';
 
@@ -91,7 +90,6 @@ export default function App() {
   const progressPercent = habits.length > 0 ? Math.round((completedTodayCount / habits.length) * 100) : 0;
 
   return (
-    <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
         <StatusBar barStyle="light-content" />
 
@@ -102,7 +100,7 @@ export default function App() {
             <Text style={styles.headerTitle}>HabitPulse</Text>
           </View>
           <TouchableOpacity style={styles.addButton} onPress={() => setIsModalOpen(true)}>
-            <Plus color="#ffffff" size={24} />
+            <Text style={{ color: '#ffffff', fontSize: 24, fontWeight: '700' }}>+</Text>
           </TouchableOpacity>
         </View>
 
@@ -131,18 +129,18 @@ export default function App() {
             return (
               <View style={styles.habitCard}>
                 <TouchableOpacity style={styles.habitMainInfo} onPress={() => handleToggleHabit(item.id)}>
-                  <View style={[styles.checkbox, isDone && { backgroundColor: item.color, borderColor: item.color }]}>
-                    {isDone && <Check color="#ffffff" size={18} strokeWidth={3} />}
+                  <View style={[styles.checkbox, isDone && { backgroundColor: item.color, borderColor: item.color }]}> 
+                    {isDone && <Text style={{ color: '#ffffff', fontSize: 18, fontWeight: '700' }}>✓</Text>}
                   </View>
 
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.habitTitle, isDone && styles.completedText]}>{item.title}</Text>
                     <View style={styles.badgeRow}>
-                      <View style={[styles.categoryBadge, { backgroundColor: item.color + '22' }]}>
+                      <View style={[styles.categoryBadge, { backgroundColor: item.color + '22' }]}> 
                         <Text style={[styles.categoryText, { color: item.color }]}>{item.category}</Text>
                       </View>
                       <View style={styles.streakBadge}>
-                        <Flame color="#f97316" size={14} />
+                        <Text style={{ color: '#f97316', fontSize: 14 }}>🔥</Text>
                         <Text style={styles.streakText}>{item.streak} day streak</Text>
                       </View>
                     </View>
@@ -150,7 +148,7 @@ export default function App() {
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={() => handleDeleteHabit(item.id)} style={styles.deleteButton}>
-                  <Trash2 color="#52525b" size={18} />
+                  <Text style={{ color: '#52525b', fontSize: 18 }}>🗑</Text>
                 </TouchableOpacity>
               </View>
             );
@@ -196,22 +194,25 @@ export default function App() {
           </View>
         </Modal>
       </SafeAreaView>
-    </SafeAreaProvider>
-  );
-}
+    );
+  }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#09090b',
-  },
-  header: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingTop: 10,
     paddingBottom: 10,
+  },
+  header: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   headerSubtitle: {
     color: '#6366f1',
